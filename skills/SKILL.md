@@ -1,6 +1,6 @@
 ---
 name: suntropy-cli
-description: "@enerlence/suntropy-cli — agent-first CLI for the Suntropy solar platform. Use when creating solar studies, managing inventory, calculating production, running Satvolt lead-generation campaigns, analysing specific companies by name with Satvolt (an inbound lead, 1-10 named companies), monitoring PV plants and inverter alarms with Suntropy Connect (passwordless signup/login, connecting manufacturer accounts, adding the Connect MCP to Claude Code, Codex, Cursor, Claude or ChatGPT), or automating solar energy workflows via command line."
+description: "@enerlence/suntropy-cli — agent-first CLI for the Suntropy solar platform. Use when creating solar studies or battery (storage) studies, managing inventory, calculating production, running Satvolt lead-generation campaigns, analysing specific companies by name with Satvolt (an inbound lead, 1-10 named companies), monitoring PV plants and inverter alarms with Suntropy Connect (passwordless signup/login, connecting manufacturer accounts, adding the Connect MCP to Claude Code, Codex, Cursor, Claude or ChatGPT), or automating solar energy workflows via command line."
 ---
 
 # @enerlence/suntropy-cli
@@ -68,6 +68,7 @@ This skill includes detailed guides for the main workflows:
 - [[satvolt-api]] — Reference of the Satvolt public HTTP API (`/satvolt/api/v1`) used by those commands.
 - [[satvolt-france]] — Campaigns in France: SIRET/NAF from the official registry and real site consumption instead of the Spanish steps.
 - [[curve-forecast]] — **Forecast any curve** (production, consumption…) with TimesFM 3.0: next days/hours with a p10-p90 band, or a backtest that compares the last days with what was expected and flags possible anomalies (a plant producing less than it should). Works straight from `suntropy connect energy`.
+- [[battery-study]] — **Battery (storage) studies**: real hourly consumption from Datadis or from a monitored plant (Suntropy Connect) into the study (`consumption datadis curve`, `consumption plant-curves`, `battery-studies set-curves`), simulation of a battery with every management strategy, and the optimizer that picks the capacity and the battery (inventory or catalogue). Same engine as the app.
 - [[connect-monitoring]] — **Suntropy Connect from the CLI**: sign the user up or in without a password (6-digit code by email, or link), read plants, energy, devices and inverter alarms of every connected brand, switch alarm watching on, connect manufacturer accounts (one-time link by default, so the agent never sees credentials) and add the Connect MCP to Claude Code, Codex, Cursor, Claude or ChatGPT (`suntropy mcp add`).
 
 ## Global Options
