@@ -42,6 +42,8 @@ suntropy consumption plant-curves <plantId> --from 2025-01-01 --to 2025-12-31 --
 - El `plantId` sale de `suntropy connect plants`.
 - Lee el fabricante de mes en mes (~13 lecturas por año, mismos cupos que `connect energy`).
 - Si una métrica sale `available: false`, la planta no la mide (p. ej. sin medidor de consumo): usa Datadis para el consumo.
+- Huawei (FusionSolar) da las horas de un día por llamada: un año son ~365 lecturas y su cupo diario es pequeño. Para el consumo de una planta Huawei, mejor Datadis.
+- Si se acaba el cupo, la salida trae `partial: true`, `daysFromCache` y `missingDays` (a 0 en la curva) y `retryAfterSeconds`: no la uses como un año completo.
 
 ## 2. El estudio
 
