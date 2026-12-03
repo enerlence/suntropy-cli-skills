@@ -42,7 +42,7 @@ suntropy consumption plant-curves <plantId> --from 2025-01-01 --to 2025-12-31 --
 - El `plantId` sale de `suntropy connect plants`.
 - Lee el fabricante de mes en mes (~13 lecturas por año, mismos cupos que `connect energy`).
 - Si una métrica sale `available: false`, la planta no la mide (p. ej. sin medidor de consumo): usa Datadis para el consumo.
-- Huawei (FusionSolar) da las horas de un día por llamada (un año son ~365 lecturas y su cupo diario es pequeño) y **sus horas no traen consumo**, sólo producción, vertido y autoconsumo. Para el consumo de una planta Huawei, mejor Datadis; si no hay Datadis, usa `--fill synthetic`.
+- Huawei (FusionSolar) da las horas de un día por llamada (un año son ~365 lecturas y su cupo diario es pequeño) y sus horas de planta no traen consumo (sólo producción, vertido y autoconsumo; el consumo por horas está en el contador de red). Para el consumo de una planta Huawei, mejor Datadis; si no hay Datadis, usa `--fill synthetic`.
 - Si se acaba el cupo, la salida trae `partial: true`, `daysFromCache` y `missingDays` (a 0 en la curva) y `retryAfterSeconds`: no la uses como un año completo.
 
 #### Horas que faltan, reconstruidas: `--fill synthetic`
@@ -53,7 +53,7 @@ suntropy consumption plant-curves <plantId> --from 2025-01-01 --to 2025-12-31 --
 ```
 
 - Lee los **totales diarios reales** (baratos) y las horas que haya; Suntropy reconstruye las horas que faltan de `consumption` y `pv_yield` para que **cada día sume su total medido**. Las horas reales no se tocan.
-  - Consumo: con la forma de los días reales por horas y la temperatura; sin ningún día por horas (Huawei), el perfil de consumo estándar, sin bajar del autoconsumo de cada hora si la planta no tiene batería.
+  - Consumo: con la forma de los días reales por horas y la temperatura. En Huawei, esos días salen del contador de red (12 días de muestra repartidos por el año). Sin contador ni días reales, el perfil de consumo estándar; nunca por debajo del autoconsumo de cada hora si la planta no tiene batería.
   - Producción: con la irradiancia de cada hora en la ubicación.
 - En Huawei las horas salen sólo de lo ya leído (no gasta cupo por horas).
 - La salida dice qué es estimado: `synthetic: true`, `syntheticNote` y, en cada curva, `synthetic` (`realDays`, `syntheticDays`, `estimated` en tramos, `methods`, `daysWithoutDailyTotal`). Red y batería no se reconstruyen.
