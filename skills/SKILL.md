@@ -1,6 +1,6 @@
 ---
 name: suntropy-cli
-description: "@enerlence/suntropy-cli — agent-first CLI for the Suntropy solar platform. Use when creating solar studies or battery (storage) studies, managing inventory, calculating production, running Satvolt lead-generation campaigns, analysing specific companies by name with Satvolt (an inbound lead, 1-10 named companies), monitoring PV plants and inverter alarms with Suntropy Connect (passwordless signup/login, connecting manufacturer accounts, adding the Connect MCP to Claude Code, Codex, Cursor, Claude or ChatGPT), or automating solar energy workflows via command line."
+description: "@enerlence/suntropy-cli — agent-first CLI for the Suntropy solar platform. Use when creating solar studies or battery (storage) studies, generating the PDF of a saved study (its proposal, to download or attach to an email), managing inventory, calculating production, running Satvolt lead-generation campaigns, analysing specific companies by name with Satvolt (an inbound lead, 1-10 named companies), monitoring PV plants and inverter alarms with Suntropy Connect (passwordless signup/login, connecting manufacturer accounts, adding the Connect MCP to Claude Code, Codex, Cursor, Claude or ChatGPT), or automating solar energy workflows via command line."
 ---
 
 # @enerlence/suntropy-cli
@@ -99,6 +99,9 @@ suntropy studies list [--limit 20] [--state <state>] [--client-name <name>]
 suntropy studies metadata <id> [--by-study-id]
 suntropy studies get <studyId> [--expand surfaces,results,economics,batteries,consumption,equipment,client,location|all]
 suntropy studies curves <studyId> <consumption|production|net-consumption|excesses> [--stats|--monthly|--daily|--raw|--total]
+
+# PDF of a saved study, as the app exports it (15–75 s). Without --template: the one the app would open
+suntropy studies pdf <studyId> [--template <templateId>] [--output file.pdf]   # details in "Study PDF" below
 
 # Battery integrated in a saved solar study (recalculates and saves a revision)
 suntropy studies batteries get|remove <studyId>
