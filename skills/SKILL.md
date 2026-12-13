@@ -220,7 +220,7 @@ suntropy studies pdf-jobs                              # API v2 key
 ```
 
 - Output: `jobId`, `state` (`ready`, `failed`, or still `queued|running|saving` if the wait ran out), `documentId`, `file`, `bytes`, `seconds`.
-- Without `--template` the server uses the one the app would open the study with: the user's default, the account conditions, the account default, or the first one (an API v2 key has no user default). The output adds `templateId`, `templateName` and `templateSelection` (`user`, `conditional`, `account`, `first`). Do not look for a default template in the SolarForm config: that one is for the public form.
+- Without `--template` the server uses the one the app would open the study with: the user's default, the account conditions, the account default, or the first one. **Asked for "my default template", just run it without `--template`**: there is no command to look that template up beforehand, and none is needed. Alexandria's own session counts as the person who is asking, in the app and by email, even if `auth` reports `method: api-key`; only a key that starts with `sun_` has no user default. The output adds `templateId`, `templateName` and `templateSelection` (`user`, `conditional`, `account`, `first`). Do not look for a default template in the SolarForm config: that one is for the public form.
 - 5 unfinished jobs per account at most (`PDF_JOBS_LIMIT`). Jobs expire after 30 minutes.
 - Full headless flow (build the study, save it, then the PDF): see [the solar study workflow](solar-study.md#pdf-del-estudio-headless-sin-abrir-la-app).
 
