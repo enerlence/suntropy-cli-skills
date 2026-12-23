@@ -48,9 +48,19 @@ suntropy scheduled-tasks delete <id>                  # borra también su histor
 2. **Escribe las instrucciones para alguien que no ha leído esta conversación.** Cada ejecución empieza de cero, sin nadie delante a quien preguntar: di qué datos mirar (con nombres e ids), qué periodo, qué formato de resultado y qué hacer si no hay nada nuevo.
 3. El resultado queda en la conversación que se abre. Si el usuario quiere recibirlo por correo, dilo en las instrucciones («envíame el resumen por correo»): sin eso no se le escribe.
 4. Confirma con el usuario la frecuencia, la hora y la zona antes de crearla: gasta su uso cada vez que se ejecuta. Si pide algo muy frecuente, avísale.
-5. Al terminar dile el nombre, cuándo se ejecutará por primera vez (en **su** hora, no en UTC) y dónde verla.
+5. Al terminar enséñale la ficha de la tarea (siguiente apartado). Si no tienes esa herramienta, dile el nombre, cuándo se ejecutará por primera vez (en **su** hora, no en UTC) y dónde verla.
 
 Borrar no se puede deshacer: si sólo quiere que pare, usa `pause`.
+
+## Enseñar una tarea al usuario
+
+En el chat de Suntropy tienes `front_show_scheduled_task`: pinta la ficha de la tarea con su nombre, estado, frecuencia, próxima ejecución y última, un botón para pausarla o reanudarla y otro para ir a sus detalles. Recibe `taskId` (el `id` que devuelven `create`, `list` y `get`) y responde `ok`.
+
+- **Úsala siempre que enseñes el detalle de una tarea**: al crearla, al cambiarla, pausarla o reanudarla, y cuando pregunte por ella. No repitas en texto lo que ya sale en la ficha.
+- **Escribe una frase en el mismo mensaje que la llamada** («Ya está programada:»). Sin texto, el chat puede plegar la ficha con el resto de tus acciones.
+- Una llamada por tarea. Si son más de tres, haz una tabla y enseña la ficha de la que le interese.
+- Sólo la enseña: para crear o cambiar tareas sigue usando la CLI. El usuario puede pausarla desde la ficha, así que mira `get` antes de dar por hecho su estado.
+- Si no aparece entre tus herramientas (otro agente, un correo, una ejecución programada), cuéntalo en texto.
 
 ## Por qué no se ejecutó
 
